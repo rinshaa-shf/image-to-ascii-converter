@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image to ASCII — Monochrome Character Converter</title>
+  <!-- Load our stylesheet via Flask's url_for helper so the path always resolves. -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- ========================
+       HEADER / NAVIGATION
+       ======================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-logo" aria-label="ASCII LAB home">ASCII—LAB</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================
+         HERO SECTION
+         ======================== -->
+    <section id="home" class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow">[ 01 / MONOCHROME CONVERTER ]</p>
+        <h1 class="hero-title">IMAGE TO ASCII</h1>
+        <p class="hero-description">
+          Transform your images into something entirely different, one character at a time.
+        </p>
+      </div>
+
+      <!-- Small decorative ASCII visual for editorial character -->
+      <figure class="hero-visual" aria-hidden="true">
+        <pre class="ascii-emblem">        .:-=++*++=-:.
+      .-+*#%@@@@@%#*+-.
+     -+*%@@%%%%%%%@@%*+-
+    =*%@%#+=--:--=+#%@%*=
+   :*%@#+-.       .-+#@%*:
+   =%@#=:   ..:..   :=#@%=
+   +@%+-  .:+*#*+:.  -+%@+
+   +%@=:  .-*%@%*-:  :=@%+
+   :*@#=.  .:=*=-.  .=#@*:
+    =*%@*-..     ..-*@%*=
+     -+*%@%*++=++*%@%*+-
+      .-+*#%@@@@@%#*+-.
+        .:-=++*++=-:.</pre>
+        <figcaption class="emblem-caption">ramp: @ % # * + = - : . &nbsp;</figcaption>
+      </figure>
+    </section>
+
+    <!-- ========================
+         CONVERTER SECTION
+         ======================== -->
+    <section id="converter" class="converter-section container" aria-label="Image to ASCII Converter">
+      <div class="converter-grid">
+        <!-- LEFT PANEL: Upload, Preview, Convert & Reset -->
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-label">01 / INPUT</span>
+            <span class="panel-meta" id="fileMeta">JPG, PNG, WEBP</span>
+          </div>
+
+          <!-- Drag-and-drop area + hidden native file input -->
+          <div
+            id="dropZone"
+            class="drop-zone"
+            role="button"
+            tabindex="0"
+            aria-label="Upload an image by dragging and dropping it here or pressing Enter to browse"
+          >
+            <input
+              id="fileInput"
+              type="file"
+              accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+              hidden
+            >
+
+            <!-- Default empty prompt shown before an image is selected -->
+            <div id="dropPrompt" class="drop-prompt">
+              <p class="drop-glyph">[ + ]</p>
+              <p class="drop-title">Drop an image here</p>
+              <p class="drop-hint">or select a file from your device (max 10 MB)</p>
+              <button type="button" id="browseBtn" class="btn btn-secondary">
+                Browse Image
+              </button>
+            </div>
+
+            <!-- Image preview shown after the user picks or drops a file -->
+            <div id="previewContainer" class="preview-container" hidden>
+              <img id="previewImage" class="preview-image" alt="Uploaded image preview">
+              <div class="preview-footer">
+                <span id="previewFilename" class="preview-filename"></span>
+                <button type="button" id="changeBtn" class="btn-link">Replace</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary action row -->
+          <div class="panel-actions">
+            <button type="button" id="convertBtn" class="btn btn-primary" disabled>
+              Convert to ASCII
+            </button>
+            <button type="button" id="resetBtn" class="btn btn-secondary" disabled>
+              Reset
+            </button>
+          </div>
+
+          <!-- Live status and error feedback area -->
+          <p id="statusMessage" class="status-message" role="status" aria-live="polite"></p>
+        </div>
+
+        <!-- RIGHT PANEL: Generated ASCII Output, Copy & Download -->
+        <div class="panel panel-output">
+          <div class="panel-header">
+            <span class="panel-label">02 / OUTPUT</span>
+            <span class="panel-meta" id="outputMeta">WAITING FOR IMAGE</span>
+          </div>
+
+          <div class="output-frame" id="outputFrame">
+            <p id="outputPlaceholder" class="output-placeholder">
+              Your generated ASCII art will appear here.
+            </p>
+            <pre id="asciiOutput" class="ascii-output" hidden></pre>
+          </div>
+
+          <div class="panel-actions output-actions">
+            <button type="button" id="copyBtn" class="btn btn-secondary" disabled>
+              Copy ASCII
+            </button>
+            <button type="button" id="downloadBtn" class="btn btn-secondary" disabled>
+              Download .txt
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         ABOUT SECTION
+         ======================== -->
+    <section id="about" class="about-section container">
+      <div class="about-grid">
+        <div>
+          <p class="eyebrow">[ 02 / ABOUT ]</p>
+          <h2 class="about-title">Pixels reduced to pure typography.</h2>
+        </div>
+        <div class="about-body">
+          <p>
+            This minimal converter runs on a lightweight Python and Flask backend powered by
+            Pillow. Uploaded images are processed entirely in memory—never permanently saved—by
+            converting them to grayscale, adjusting proportions for monospace glyphs, and mapping
+            each pixel’s brightness to a ten-character ramp.
+          </p>
+          <p class="character-strip">
+            DARK <span>@ % # * + = - : . &nbsp;</span> LIGHT
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================
+       FOOTER
+       ======================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>ASCII—LAB</span>
+      <span>HTML / CSS / JS / FLASK / PILLOW</span>
+    </div>
+  </footer>
+
+  <!-- Load JavaScript at the end of body so all DOM elements already exist. -->
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
