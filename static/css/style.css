@@ -1,8 +1,4 @@
-/* ==========================================================================
-   Image to ASCII — Minimal Monochrome Stylesheet
-   ========================================================================== */
 
-/* Design tokens: off-white paper canvas, crisp black ink, subtle hairlines */
 :root {
   --bg: #f3f3ef;
   --surface: #fafaf7;
@@ -75,11 +71,25 @@ button {
 }
 
 .brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   color: var(--ink);
   text-decoration: none;
   font-weight: 700;
   letter-spacing: 0.14em;
   font-size: 0.9rem;
+}
+
+.brand-icon {
+  display: block;
+  flex-shrink: 0;
+  transition: transform var(--transition);
+}
+
+.brand-logo:hover .brand-icon,
+.brand-logo:focus-visible .brand-icon {
+  transform: scale(1.06);
 }
 
 .site-nav {
@@ -157,30 +167,19 @@ button {
 .hero-visual {
   margin: 0;
   justify-self: end;
-  padding: 1.5rem 1.75rem;
+  width: min(100%, 260px);
+  padding: 0.75rem 0.75rem 0;
   border: 1px solid var(--border);
   background-color: var(--surface);
+  overflow: hidden;
 }
 
-.ascii-emblem {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  line-height: 1.05;
-  letter-spacing: 0.04em;
-  color: var(--ink);
-  white-space: pre;
-  user-select: none;
-}
-
-.emblem-caption {
-  margin-top: 1rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--border);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  color: var(--ink-muted);
-  text-transform: uppercase;
+.hero-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  /* Blend the image's white background seamlessly into the off-white frame */
+  mix-blend-mode: multiply;
 }
 
 /* ========================
@@ -494,25 +493,6 @@ button {
   color: var(--ink);
   font-weight: 700;
   margin-inline: 0.5rem;
-}
-
-/* ========================
-   FOOTER
-   ======================== */
-.site-footer {
-  border-top: 1px solid var(--border);
-  padding-block: 1.5rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  color: var(--ink-muted);
-  text-transform: uppercase;
-}
-
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
 }
 
 /* ========================

@@ -1,12 +1,3 @@
-"""
-Image to ASCII Art Converter - Flask Backend
---------------------------------------------
-This backend receives an uploaded image from the browser, processes it
-in memory using Pillow (PIL), converts pixel brightness values into ASCII
-characters, and returns the resulting ASCII art as JSON.
-
-No uploaded images are saved permanently to disk.
-"""
 
 from pathlib import Path
 
@@ -49,14 +40,7 @@ def is_allowed_extension(filename):
 
 
 def prepare_image_for_grayscale(image):
-    """
-    Correct image orientation and flatten transparency onto a white background.
-
-    Why this matters:
-    - Photos from phones sometimes store rotation in EXIF metadata.
-    - Transparent PNG/WEBP images have an alpha channel. If we convert them
-      directly to grayscale, transparent areas can turn solid black ("@").
-    """
+    
     # Apply EXIF orientation so portrait photos stay upright.
     image = ImageOps.exif_transpose(image)
 
@@ -207,6 +191,4 @@ def api_convert():
 
 
 if __name__ == "__main__":
-    # Start the local development server on http://127.0.0.1:5000
-    # debug=True enables helpful error messages and auto-reload during learning.
     app.run(debug=True, host="127.0.0.1", port=5000)
